@@ -1,0 +1,9 @@
+{
+  "name": "digital-warranty-management",
+  "version": "1.0.0",
+  "description": "Root package for Digital Warranty Management System",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "install-all": "cd backend && npm install"
+  }
+}

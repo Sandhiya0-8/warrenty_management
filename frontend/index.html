@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Warranty Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container glass-panel">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4F46E5" />
+                            <stop offset="100%" stop-color="#9333EA" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <h1>WarrantySafe</h1>
+            </div>
+            <nav>
+                <button id="nav-add" class="nav-btn active">Register Warranty</button>
+                <button id="nav-view" class="nav-btn">View Warranties</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Add Warranty Form -->
+            <section id="section-form" class="active-section">
+                <div class="section-header">
+                    <h2>Register New Product</h2>
+                    <p>Secure your product by entering its warranty details below.</p>
+                </div>
+
+                <div id="alert-box" class="alert hidden"></div>
+
+                <form id="warranty-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="product_name">Product Name</label>
+                            <input type="text" id="product_name" name="product_name" required placeholder="e.g. MacBook Pro">
+                        </div>
+                        <div class="form-group">
+                            <label for="model">Model</label>
+                            <input type="text" id="model" name="model" required placeholder="e.g. M3 Max 2023">
+                        </div>
+                        <div class="form-group">
+                            <label for="serial_number">Serial Number</label>
+                            <input type="text" id="serial_number" name="serial_number" required placeholder="e.g. C02XXXXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="customer_name">Customer Name</label>
+                            <input type="text" id="customer_name" name="customer_name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="purchase_date">Purchase Date</label>
+                            <input type="date" id="purchase_date" name="purchase_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="warranty_period">Warranty Period</label>
+                            <select id="warranty_period" name="warranty_period" required>
+                                <option value="" disabled selected>Select duration</option>
+                                <option value="6 Months">6 Months</option>
+                                <option value="1 Year">1 Year</option>
+                                <option value="2 Years">2 Years</option>
+                                <option value="3 Years">3 Years</option>
+                                <option value="Lifetime">Lifetime</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn" id="submit-btn">
+                            <span>Register Warranty</span>
+                            <div class="spinner hidden" id="spinner"></div>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- View Warranties Table -->
+            <section id="section-view" class="hidden-section">
+                <div class="section-header">
+                    <h2>Active Warranties</h2>
+                    <p>Overview of all registered product warranties.</p>
+                </div>
+                
+                <div class="table-container">
+                    <table id="warranty-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Serial No.</th>
+                                <th>Customer</th>
+                                <th>Purchase Date</th>
+                                <th>Period</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="warranty-list">
+                            <!-- Rows will be injected here via JS -->
+                        </tbody>
+                    </table>
+                    <div id="loading-warranties" class="loading-state hidden">
+                        <div class="spinner-large"></div>
+                        <p>Loading warranties...</p>
+                    </div>
+                    <div id="no-warranties" class="empty-state hidden">
+                        <p>No warranties found. Register a product to see it here.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+//npm run install-all
+//npm start
